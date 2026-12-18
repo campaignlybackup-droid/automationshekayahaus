@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "mcp__hh-core",
+      "mcp__hh-sales",
+      "mcp__hh-coach",
+      "mcp__hh-ops",
+      "mcp__hh-editing",
+      "mcp__hh-social",
+      "mcp__hh-visibility",
+      "mcp__hh-dev",
+      "mcp__agency-crm",
+      "WebSearch",
+      "WebFetch",
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit(./work/**)",
+      "Write(./work/**)",
+      "Bash(.venv/bin/hh:*)",
+      "Bash(ffprobe:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(mkdir -p work/:*)",
+      "Bash(ls:*)"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(git push:*)",
+      "Bash(security find-generic-password:*)",
+      "Read(./.env)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*__crm_send_whatsapp_message|mcp__.*__crm_sql_query",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.venv/bin/hh hook pre-tool",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

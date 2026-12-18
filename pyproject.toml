@@ -1,0 +1,25 @@
+[project]
+name = "hekayahaus-os"
+version = "0.1.0"
+description = "HekayaHaus six-workflow operating system: local MCP tool servers, send guards and schedulers for Claude Code on macOS"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.12,<2",
+    "dnspython>=2.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "aiosmtpd>=1.4"]
+
+[project.scripts]
+hh = "hh.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hh"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
